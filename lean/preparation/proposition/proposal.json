@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup $S$ is a subset of the nonnegative integers $\\mathbb{N}$ that contains $0$, is closed under addition, and has finite complement.",
+      "id": "numerical-semigroup",
+      "lean_fragment": "∀ S : AddSubmonoid ℕ, (S : Set ℕ)ᶜ.Finite →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its conductor $c$ is the least nonnegative integer such that every integer at least $c$ belongs to $S$.",
+      "id": "conductor",
+      "lean_fragment": "let c : ℕ := sInf {n : ℕ | ∀ k : ℕ, n ≤ k → k ∈ S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $P$ 为 $S$ 的唯一极小生成集，它由 $S$ 中的正元素组成，且这些元素无法写成半群内两个正元素之和。",
+      "id": "minimal-generators",
+      "lean_fragment": "let e : ℕ := Set.ncard {x : ℕ | 0 < x ∧ x ∈ S ∧\n    ¬ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ∈ S ∧ b ∈ S ∧ x = a + b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $L=S\\cap[0,c)$ 为 $S$ 中严格小于导子的元素集合。",
+      "id": "left-elements",
+      "lean_fragment": "let n : ℕ := Set.ncard {x : ℕ | x ∈ S ∧ x < c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Wilf conjectured that every numerical semigroup satisfies\n$$\n|P|\\,|L| \\ge c.\n$$",
+      "id": "wilf-inequality",
+      "lean_fragment": "  c ≤ e * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "允许 $S=\\mathbb{N}$，此时 $c=0$，$L=\\varnothing$。",
+      "id": "full-naturals",
+      "lean_fragment": "∀ S : AddSubmonoid ℕ, (S : Set ℕ)ᶜ.Finite →\n  let c : ℕ := sInf {n : ℕ | ∀ k : ℕ, n ≤ k → k ∈ S}\n  let e : ℕ := Set.ncard {x : ℕ | 0 < x ∧ x ∈ S ∧\n    ¬ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ∈ S ∧ b ∈ S ∧ x = a + b}\n  let n : ℕ := Set.ncard {x : ℕ | x ∈ S ∧ x < c}\n  c ≤ e * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f48d495d1f20c5fa4222e18c0619c01691cffbde",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement gives a single Lean proposition for the density bound across all numerical semigroups. The product form includes the whole set of nonnegative integers, where the conductor and the count below it are both zero. A proof establishes the universal bound, and a counterexample supplies a numerical semigroup that violates it.",
+      "credit": "Herbert S. Wilf posed the density bound in 1978. Manuel Delgado transcribed and separated the original questions. Shalom Eliahou stated the product inequality and proved the case in which the embedding dimension is at least one third of the multiplicity. Fröberg, Gottlieb and Häggkvist proved the case with embedding dimension at most three, which Eonwoo Yoo formalized in Lean.",
+      "motivation": "In the coin-changing problem, amounts obtainable from fixed denominations form a numerical semigroup. Wilf asked how dense the representable numbers below the conductor must be once the size of the minimal generating set is fixed.",
+      "statement": "Let $S$ be a numerical semigroup. Its conductor $c$ is the least nonnegative integer such that every integer at least $c$ belongs to $S$. Let $P$ be its unique minimal generating set, consisting of the positive elements of $S$ that cannot be written as a sum of two positive elements of $S$. Let $L=S\\cap[0,c)$ be the set of elements of $S$ strictly below the conductor.\n\nWilf conjectured that every numerical semigroup satisfies\n$$\n|P|\\,|L| \\ge c.\n$$",
+      "title": "Wilf’s Conjecture on Numerical Semigroups"
+    },
+    "zh": {
+      "contribution": "冻结题面用一个闭合 Lean 命题表达对所有数值半群的比例上界。乘积式也适用于全体非负整数，此时导子和导子以下的元素数均为零。证明须建立全称不等式，反例须给出违反不等式的数值半群。",
+      "credit": "Herbert S. Wilf 于 1978 年提出比例上界。Manuel Delgado 转录原问并拆分各子问。Shalom Eliahou 给出乘积不等式，并证明嵌入维数至少为重数三分之一的情形。Fröberg、Gottlieb 和 Häggkvist 证明嵌入维数至多为三的情形，Eonwoo Yoo 将这一特例形式化为 Lean。",
+      "motivation": "找零问题把能用给定面额凑出的金额组成数值半群。Wilf 问，固定极小生成集的大小后，导子以下可凑出的整数至少要占多大比例。",
+      "statement": "设 $S$ 是一个数值半群。其导子 $c$ 是使每个不小于 $c$ 的整数都属于 $S$ 的最小非负整数。令 $P$ 为 $S$ 的唯一极小生成集，它由 $S$ 中的正元素组成，且这些元素无法写成半群内两个正元素之和。令 $L=S\\cap[0,c)$ 为 $S$ 中严格小于导子的元素集合。\n\nWilf 猜想，对每个数值半群都有\n$$\n|P|\\,|L| \\ge c.\n$$",
+      "title": "Wilf 数值半群猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-071922-2D15-WilfNumericalSemigroupConjecture",
+  "review_scope": {
+    "boundary_cases": "当 S=ℕ 时，所有自然数都是尾段起点，导子为 0，唯一正不可分解元为 1，左段为空，故 0≤1·0。若 c>0，则 [0,c) 包含 0 而排除 c。",
+    "correspondence": {
+      "conclusion": "c ≤ e * n 对应两种语言中的 |P|·|L| ≥ c。原目标的证明须在每个满足前件的 S 上建立不等式，否证可由任一满足前件且 e*n<c 的 S 推出。",
+      "correspondence": "当 c>0 时，原文的 χ=c、k=e、Ω=c−n，且 c 与 e 为正。将 Ω/χ≤1−1/k 乘以 χk 并消去 χk 即得到 e*n≥c。c=0 时采用固定文献全称乘积式。",
+      "definitions": "c 取自然数中保证整条尾段属于 S 的最小起点。e 计数 S 的正不可分解元素，n 计数 S 在半开区间 [0,c) 内的元素。",
+      "hypotheses": "对每个自然数加法子幺半群 S，有限补集是蕴涵前件。含零和加法封闭由类型编码，前件允许空补集。",
+      "reviewer": "site-review-FQ9_aiWbLauniN2ZZIj9aEwakTplJsBi-YbEBt5NYKY",
+      "scope": "范围为文末 (a) 的比例上界 (a.i)。等号刻画 (a.ii) 和按导子计数 (b) 各有独立陈述。Eliahou 的高嵌入维数特例、Palomar 的低嵌入维数特例和后来的渐近定理各有各自的限制。",
+      "source_statement": "Wilf 1978 年论文末问 (a) 的比例上界由 Delgado 固定版 §2.1 的问题 2.2(a.i) 单列。其 §2.2 猜想 2.3 和 Eliahou 固定版 §1 印本第 2 页式 (1) 给出全称乘积陈述。"
+    },
+    "dependencies": "目标文件导入 Mathlib，以自然数序、sInf、集合有限性和 Set.ncard 表达命题。固定上游声明和文献用于核对定义。题仓的正式核验依赖当前固定候选的必需 CI 及同一运行和尝试的产物。",
+    "domains": "外层变量为 AddSubmonoid ℕ。导子候选和尾段测试值、两个基数谓词中的元素、分解见证 a 与 b，均为含零的自然数。只有生成元及其两个加数要求严格为正。",
+    "nonvacuity": "S=ℕ 和 S=⟨2,3⟩ 均满足前件。后者的补集为 {1}，c=2、P={2,3}、L={0}，因此存在补集非空且导子为正的实例。",
+    "preparer": "site-publication-f48d495d1f20c5fa4222e18c0619c01691cffbde",
+    "reviewer": "site-review-FQ9_aiWbLauniN2ZZIj9aEwakTplJsBi-YbEBt5NYKY",
+    "source_sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e",
+    "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Herbert S. Wilf"
+    ],
+    "locator": "Wilf (1978), closing questions, part (a), the bound on the fraction of omitted values. See Delgado, section 2.1, Problem 2.2(a.i), and Eliahou, arXiv:1909.03699v1, section 1, p. 2, equation (1).",
+    "path": "README.md",
+    "prior_credit": "Herbert S. Wilf posed the density bound in 1978. Manuel Delgado transcribed the closing questions and identified the density bound as a separate assertion. Shalom Eliahou restated the bound using the conductor and proved it for semigroups whose embedding dimension is at least one third of their multiplicity.",
+    "revision": "f48d495d1f20c5fa4222e18c0619c01691cffbde",
+    "sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e"
+  },
+  "source_digest": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e",
+  "sources": {
+    "README.md": {
+      "sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ S : AddSubmonoid ℕ, (S : Set ℕ)ᶜ.Finite →\n  let c : ℕ := sInf {n : ℕ | ∀ k : ℕ, n ≤ k → k ∈ S}\n  let e : ℕ := Set.ncard {x : ℕ | 0 < x ∧ x ∈ S ∧\n    ¬ ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a ∈ S ∧ b ∈ S ∧ x = a + b}\n  let n : ℕ := Set.ncard {x : ℕ | x ∈ S ∧ x < c}\n  c ≤ e * n\n)\n",
+    "state": "preparing",
+    "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657"
+  },
+  "target_id": "proposition"
+}
