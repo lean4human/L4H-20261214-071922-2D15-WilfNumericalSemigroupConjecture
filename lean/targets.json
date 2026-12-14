@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657",
-      "source": {
-        "revision": "f48d495d1f20c5fa4222e18c0619c01691cffbde",
-        "path": "README.md",
-        "sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e",
-        "authors": [
-          "Herbert S. Wilf"
-        ],
-        "locator": "Wilf (1978), closing questions, part (a), the bound on the fraction of omitted values. See Delgado, section 2.1, Problem 2.2(a.i), and Eliahou, arXiv:1909.03699v1, section 1, p. 2, equation (1).",
-        "prior_credit": "Herbert S. Wilf posed the density bound in 1978. Manuel Delgado transcribed the closing questions and identified the density bound as a separate assertion. Shalom Eliahou restated the bound using the conductor and proved it for semigroups whose embedding dimension is at least one third of their multiplicity."
-      },
       "reading": {
         "en": {
           "statement": "Let $S$ be a numerical semigroup. Its conductor $c$ is the least nonnegative integer such that every integer at least $c$ belongs to $S$. Let $P$ be its unique minimal generating set, consisting of the positive elements of $S$ that cannot be written as a sum of two positive elements of $S$. Let $L=S\\cap[0,c)$ be the set of elements of $S$ strictly below the conductor.\n\nWilf conjectured that every numerical semigroup satisfies\n$$\n|P|\\,|L| \\ge c.\n$$",
@@ -35,7 +23,43 @@
           "title": "Wilf 数值半群猜想",
           "value": "形式化题面明确最小生成集大小、导子以下的元素个数与导子之间的不等式。证明和反例可针对同一个全称命题核验，其范围包括补集为空的数值半群。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 S=ℕ 时，所有自然数都是尾段起点，导子为 0，唯一正不可分解元为 1，左段为空，故 0≤1·0。若 c>0，则 [0,c) 包含 0 而排除 c。",
+        "correspondence": {
+          "conclusion": "c ≤ e * n 对应两种语言中的 |P|·|L| ≥ c。原目标的证明须在每个满足前件的 S 上建立不等式，否证可由任一满足前件且 e*n<c 的 S 推出。",
+          "correspondence": "当 c>0 时，原文的 χ=c、k=e、Ω=c−n，且 c 与 e 为正。将 Ω/χ≤1−1/k 乘以 χk 并消去 χk 即得到 e*n≥c。c=0 时采用固定文献全称乘积式。",
+          "definitions": "c 取自然数中保证整条尾段属于 S 的最小起点。e 计数 S 的正不可分解元素，n 计数 S 在半开区间 [0,c) 内的元素。",
+          "hypotheses": "对每个自然数加法子幺半群 S，有限补集是蕴涵前件。含零和加法封闭由类型编码，前件允许空补集。",
+          "reviewer": "site-review-FQ9_aiWbLauniN2ZZIj9aEwakTplJsBi-YbEBt5NYKY",
+          "scope": "范围为文末 (a) 的比例上界 (a.i)。等号刻画 (a.ii) 和按导子计数 (b) 各有独立陈述。Eliahou 的高嵌入维数特例、Palomar 的低嵌入维数特例和后来的渐近定理各有各自的限制。",
+          "source_statement": "Wilf 1978 年论文末问 (a) 的比例上界由 Delgado 固定版 §2.1 的问题 2.2(a.i) 单列。其 §2.2 猜想 2.3 和 Eliahou 固定版 §1 印本第 2 页式 (1) 给出全称乘积陈述。"
+        },
+        "dependencies": "目标文件导入 Mathlib，以自然数序、sInf、集合有限性和 Set.ncard 表达命题。固定上游声明和文献用于核对定义。题仓的正式核验依赖当前固定候选的必需 CI 及同一运行和尝试的产物。",
+        "domains": "外层变量为 AddSubmonoid ℕ。导子候选和尾段测试值、两个基数谓词中的元素、分解见证 a 与 b，均为含零的自然数。只有生成元及其两个加数要求严格为正。",
+        "evidence": {
+          "audit_sha256": "23edc964fcb431ee07157e3ea61d09ab5c413b0fb6b0a377c46d004c949da3c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "023f0e68cd24dbce4c379ef6bf130d8875e029e2104845a6be969306cfd69ec3"
+        },
+        "nonvacuity": "S=ℕ 和 S=⟨2,3⟩ 均满足前件。后者的补集为 {1}，c=2、P={2,3}、L={0}，因此存在补集非空且导子为正的实例。",
+        "preparer": "site-publication-f48d495d1f20c5fa4222e18c0619c01691cffbde",
+        "reviewer": "site-review-FQ9_aiWbLauniN2ZZIj9aEwakTplJsBi-YbEBt5NYKY",
+        "source_sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e",
+        "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657"
+      },
+      "source": {
+        "authors": [
+          "Herbert S. Wilf"
+        ],
+        "locator": "Wilf (1978), closing questions, part (a), the bound on the fraction of omitted values. See Delgado, section 2.1, Problem 2.2(a.i), and Eliahou, arXiv:1909.03699v1, section 1, p. 2, equation (1).",
+        "path": "README.md",
+        "prior_credit": "Herbert S. Wilf posed the density bound in 1978. Manuel Delgado transcribed the closing questions and identified the density bound as a separate assertion. Shalom Eliahou restated the bound using the conductor and proved it for semigroups whose embedding dimension is at least one third of their multiplicity.",
+        "revision": "f48d495d1f20c5fa4222e18c0619c01691cffbde",
+        "sha256": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e"
+      },
+      "state": "ready",
+      "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657"
     }
   }
 }
