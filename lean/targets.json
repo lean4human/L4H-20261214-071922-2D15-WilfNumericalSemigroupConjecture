@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-071922-2D15-WilfNumericalSemigroupConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f69527a61c112493ac7b0790d0ddb524993123e40ad2fd6b14b0b46003ed657",
+      "source": {
+        "revision": "a4e08ac6099e1a7301c43eb89ff6803acd619a3c",
+        "path": "README.md",
+        "sha256": "5b9b8565c0b5bc701b80c8af1906036574d5f34112de8a3da70a0a792510acff",
+        "authors": [
+          "Herbert S. Wilf"
+        ],
+        "locator": "Wilf (1978), closing questions, part (a), the bound on the fraction of omitted values. See Delgado, section 2.1, Problem 2.2(a.i), and Eliahou, arXiv:1909.03699v1, section 1, p. 2, equation (1).",
+        "prior_credit": "Herbert S. Wilf posed the density bound in 1978. Manuel Delgado transcribed the closing questions and identified the density bound as a separate assertion. Shalom Eliahou restated the bound using the conductor and proved it for semigroups whose embedding dimension is at least one third of their multiplicity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S$ be a numerical semigroup. Its conductor $c$ is the least nonnegative integer such that every integer at least $c$ belongs to $S$. Let $P$ be its unique minimal generating set, consisting of the positive elements of $S$ that cannot be written as a sum of two positive elements of $S$. Let $L=S\\cap[0,c)$ be the set of elements of $S$ strictly below the conductor.\n\nWilf conjectured that every numerical semigroup satisfies\n$$\n|P|\\,|L| \\ge c.\n$$",
+          "title": "Wilf’s Conjecture on Numerical Semigroups",
+          "value": "The formal statement fixes the relation between the size of a minimal generating set and the number of semigroup elements below the conductor. It gives proofs and counterexamples a common target over all numerical semigroups, including the case of an empty complement."
+        },
+        "zh": {
+          "statement": "设 $S$ 是一个数值半群。其导子 $c$ 是使每个不小于 $c$ 的整数都属于 $S$ 的最小非负整数。令 $P$ 为 $S$ 的唯一极小生成集，它由 $S$ 中的正元素组成，且这些元素无法写成半群内两个正元素之和。令 $L=S\\cap[0,c)$ 为 $S$ 中严格小于导子的元素集合。\n\nWilf 猜想，对每个数值半群都有\n$$\n|P|\\,|L| \\ge c.\n$$",
+          "title": "Wilf 数值半群猜想",
+          "value": "形式化题面明确最小生成集大小、导子以下的元素个数与导子之间的不等式。证明和反例可针对同一个全称命题核验，其范围包括补集为空的数值半群。"
+        }
+      }
+    }
+  }
 }
