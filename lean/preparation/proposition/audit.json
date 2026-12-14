@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "全集满足有限补集前件，因为其补集为空。空载集无法构成 AddSubmonoid ℕ，偶数子幺半群因补集无限而被前件排除。",
+      "clause": "numerical-semigroup",
+      "conclusion": "满足前件的每个结构给出一个原文中的数值半群。反过来，每个原文数值半群可用其载集和闭包性质组成该类型的实例。",
+      "definitions": "AddSubmonoid ℕ 的载集是自然数子集，结构含零且对加法封闭。显式强制转换为 Set ℕ 后取补集，有限性与两语定义采用同一全集。",
+      "dependencies": "依赖 Mathlib 的 AddSubmonoid 及其集合强制转换与 Set.Finite。其形式与固定上游 NumericalSemigroup.lean 第 39–41 行的谓词一致。",
+      "hypotheses": "对补集施加有限性即可恢复 Eliahou §1 的定义。无须另给生成集或强加互素条件，因为数值半群属性已由载集、零、加法和有限补集确定。",
+      "nonvacuity": "去掉 1 的自然数集合含零且对加法封闭。若两个成员之和为 1，其中至少一个会等于 1，因此该集合是非全集的有效实例。",
+      "quantifiers": "∀ S 遍历所有自然数加法子幺半群。每个固定 S 下的有限性前件只约束该 S 的自然数补集，成立时进入随后的局部定义和结论。",
+      "scope_and_credit": "Eliahou 1909.03699v1 印本第 1 页和 Delgado 1902.03461v1 印本第 2 页都给出此数值半群定义。Wilf 是比例猜想的提出者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 S=ℕ 则最小起点是 0。若 S 为真子集，则最大缺失值本身会使所有不大于它的候选失败，故导子严格为正。",
+      "clause": "conductor",
+      "conclusion": "得到的 c 同时满足所有 k≥c 属于 S 和最小性。其边界值包含在 S 中，留给 L 的范围是严格小于 c。",
+      "definitions": "在自然数中，非空集合的 sInf 是最小元素。c 因而是尾段全在 S 的最小起点，与印本的整数 Frobenius 数加一等价。",
+      "dependencies": "依赖自然数序、自然数 sInf 及有限补集的有界性。固定上游 NumericalSemigroup.lean 第 43–45、52–62 行定义同一导子并证明其尾段性质。",
+      "hypotheses": "补集有限时，若有缺失值则取最大缺失值加一，若无缺失值则取 0。两种情况下候选集合均非空，sInf 实际取得一个合格候选。",
+      "nonvacuity": "对 S=ℕ 去掉 1，0 和 1 作为起点时都遇到缺失值 1，从 2 开始的每个自然数都存在于 S，因此 c=2。",
+      "quantifiers": "外层 S 固定后，集合谓词遍历每个候选起点 n。其内部全称 k 只在 n≤k 时要求 k∈S，最小化对满足该谓词的候选 n 进行。",
+      "scope_and_credit": "导子定义核对 Eliahou 印本第 1 页及 Delgado 印本第 2 页的 χ。两语中的整数在不小于非负起点时自动属于自然数域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零被 x>0 排除。S=ℕ 时 1 无法拆成两个正加数，任何 x≥2 都可拆成 1 与 x−1，故 e=1。",
+      "clause": "minimal-generators",
+      "conclusion": "Set.ncard 在此计有限集合的基数，得到 e=|P|。两个加数可以相等，故 2m 等元素也按原文判为可分解。",
+      "definitions": "基数谓词筛出正不可分解元。对正成员按自然数归纳，每次分解的两个正加数都更小，故这些元生成 S。任何生成集都必须包含这些元，因此形成唯一极小生成集。",
+      "dependencies": "依赖自然数加法和小于关系、S 的成员谓词以及 Set.ncard。固定上游 NumericalSemigroup.lean 第 47–50 行采用同一分解条件和基数。",
+      "hypotheses": "有限补集保证正成员存在。取最小正元 m 后，若 x≥c+m，则 x=m+(x−m) 且 x−m≥c、x−m≥m>0，于是 x 可分解且原始元集合有限。",
+      "nonvacuity": "最小正成员必为原始元，正基数成立。对 ⟨2,3⟩，2 和 3 均不可分解，4=2+2，其余至少为 5 的成员可拆成 2 加上仍在 S 的正元素。",
+      "quantifiers": "每个候选 x 为自然数。只有 x>0 且 x∈S 时才考查 x，内层否定包住整个存在量词，排除任意一对属于 S 的正自然数 a、b 的和。",
+      "scope_and_credit": "Eliahou 印本第 2 页划分 P 与可分解正元素并说明唯一极小性。这里计入所有原始元，包含位于导子处或导子以上的原始元。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c 本身落在半开区间外。若 c=0，则不存在 x<c 的自然数，集合为空，基数为零。",
+      "clause": "left-elements",
+      "conclusion": "Set.ncard 返回左段的元素数 n=|L|。当 c>0 时零会被计入，即使它从不属于正生成元集合。",
+      "definitions": "自然数的非负性使 {x | x∈S 且 x<c} 等于 S∩[0,c)。该范围的每个整数严格小于 c，故也是 Finset.range c 按成员关系过滤的集合。",
+      "dependencies": "依赖真实导子 c、S 的成员谓词和 Set.ncard。固定上游 WilfNumericalSemigroupConjecture.lean 第 50–53 行用过滤后的有限集计同一个区间。",
+      "hypotheses": "有限补集保障 c 是真实尾段起点。对任意自然数 c，左段的有限性单由 x<c 得到，无需再规定生成集或缺失值的个数。",
+      "nonvacuity": "例如 S=⟨2,3⟩ 且 c=2，候选 0 和 1 中只有 0 属于 S，得到 L={0}、n=1。",
+      "quantifiers": "每个自然数 x 同时按 x∈S 和 x<c 筛选。两个条件作用于同一个 x，所用 c 来自同一个外层 S 的导子。",
+      "scope_and_credit": "Eliahou 印本第 1 页和 Delgado 印本第 2 页对左段给出相同定义。这里计的是半群成员，缺失值 Ω 则由整段长度减去这个计数得到。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号满足命题。c=0 时结果为 0≤0。反例必须严格小于，因此达到等号的 ⟨2,5⟩ 仅涉及原问的等号刻画。",
+      "clause": "wilf-inequality",
+      "conclusion": "c≤e*n 与 e*n≥c 是同一个非严格次序。wishpool_solution 须证明该闭合命题，wishpool_disproof 须证明其否定。一个满足前件且 e*n<c 的 S 即足以推出否定。",
+      "definitions": "c 表示导子，e 与 n 分别是 P 和 L 的自然数基数。乘法 e*n 的两个因子分别对应原式的 |P| 与 |L|。",
+      "dependencies": "结论直接使用 Mathlib 中的自然数乘法及次序。固定上游第 97–99 行与其对应，显式全称量化复原上游声明的隐式 S，证明占位仅用于比对题意。",
+      "hypotheses": "仅需数值半群条件。与比例式相互推导时另在解释层使用 c>0 及 e>0 以允许乘除，乘积式本身在所有输入上都有定义。",
+      "nonvacuity": "S=⟨13,14,15,16⟩ 的生成元有最大公因数 1，故补集有限。四个原始元均小于 26，嵌入维数为 4、重数为 13，同时超出低维特例及 Eliahou 定理 1.1 的前提。",
+      "quantifiers": "末行处在全称 S 和有限补集蕴涵之下。c、e、n 为该 S 的局部定义，命题没有让读者另行选取这些计数，也没有固定某个嵌入维数。",
+      "scope_and_credit": "Wilf 1978 年提出比例上界，Delgado 固定版问题 2.2(a.i) 和猜想 2.3 界定此陈述，Eliahou 印本第 2 页式 (1) 给出乘积形式。Palomar 的定理属于附加 he : embeddingDim S ≤ 3 的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原比例 Ω/χ 在 χ=0 时无定义。Eliahou 印本 §1 中整数 Frobenius 数与最小尾段起点一致，两种语言采用该乘积式边界。",
+      "clause": "full-naturals",
+      "conclusion": "在此实例，原目标化为 0≤1*0，成立。故纳入全集与对真子集的比例问拥有相同的真值判定。",
+      "definitions": "取 AddSubmonoid ℕ 的顶元素时，c 是自然数全集的最小元 0。P={1}，L=∅，故 e=1、n=0。",
+      "dependencies": "数学结论使用自然数最小元和空集基数。固定上游 WilfNumericalSemigroupConjecture.lean 第 55–63 行也登记顶元素的三个不变量。",
+      "hypotheses": "全集含零且加法封闭，补集为空因而有限。原法中用到的最大缺失整数可在整数域取 −1，人为要求存在缺失自然数会损失该合法实例。",
+      "nonvacuity": "该实例明确验证了有限性前件允许空补集。并且 ⟨2,3⟩ 满足同一前件且导子为正，故全称域也覆盖比例有定义的实例。",
+      "quantifiers": "S 的全称域允许取全体自然数。此时每个候选 n 都对所有满足 n≤k 的 k 实现尾段性质，x<c 则会排除全部自然数。",
+      "scope_and_credit": "Wilf 的原比例问在正导子域解释。Eliahou 印本第 1–2 页提供全集也适用的导子与乘积约定，Delgado 固定版第 2 页明示补集可为空。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "023f0e68cd24dbce4c379ef6bf130d8875e029e2104845a6be969306cfd69ec3",
+  "repository": "lean4human/L4H-20261214-071922-2D15-WilfNumericalSemigroupConjecture",
+  "reviewer_operation": "site-review-FQ9_aiWbLauniN2ZZIj9aEwakTplJsBi-YbEBt5NYKY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Crossref 的 DOI 10.1080/00029890.1978.11994639 记录确认 Wilf 1978 年论文题名、作者、卷 85 期 7 和页 562–565。JSTOR 返回访问质询。原问用 Delgado 固定 arXiv:1902.03461v1 印本第 5 页问题 2.1 的逐字转录核对。其 §1.1 印本第 2 页定义 χ、Ω、P 和 L 并给出 Ω+|L|=χ。命题范围由第 5 页问题 2.2(a.i) 和猜想 2.3 确认。Eliahou 固定 arXiv:1909.03699v1 §1 印本第 1–2 页独立给出定义、式 (1) 与 Wilf 归属。\n\n对每个有缺失值的 S，取 k=|P|>0、χ=c>0、Ω=c−|L|。固定任意 k 的原比例问覆盖有该嵌入维数的所有 S。两正分母相乘后等价于 |P|·|L|≥c，遍历所有 k 即得到全称式。空补集使原比例无定义，后续等价表述的乘积式在 S=ℕ 时成立。Delgado §2.3 的 Sylvester 公式给出等号子问 (a.ii) 的反例，例如 ⟨2,5⟩ 的缺失值是 1 和 3，导子为 4，比例等于 1/2，生成集为 {2,5}。文末 (b) 单独问按导子计数的渐近阶，Delgado–Kumar–Marion 固定版 arXiv:2501.04417v3 印本第 2 页把该计数题的解答归于 Backelin 1990 年的命题 1。\n\n固定 Formal Conjectures 修订 9bc65daced6ad17f08f3fada894af359ce75c38b 第 94–99 行将一般命题标为开放猜想，声明以 sorry 占位。第 101–109 行的外部结果仅针对嵌入维数至多为三。Palomar v1 登记归功 Eonwoo Yoo，固定源 973ff6b0739185504dfb10fcfea53814369b6c83 的 Challenge.lean 第 54–57 行和 Solution.lean 第 29–31 行均明示 he : embeddingDim S ≤ 3。两文件和 Apache-2.0 LICENSE 的摘要与登记相符。Eliahou 定理 1.1 只给出 3|P|≥m 的特例。Delgado、Kumar、Marion 的 arXiv:2501.04417v3 第 3 页定理 1.5 给出充分条件，定理 1.7 给出固定最大原始元的满足比例趋于 1。其第 2 页仍把全称不等式列为开放问题。所核文献未提供全称解答。\n\n冻结管理内容为修订 3。其双语题名、题面、假设与来源说明逐字对照当前稿件，三条管理引文与固定来源的位置及归功相符。数论与加法数论贴合自然数可加生成和缺失值问题。研究论文标签来自原始论文，猜想是唯一主要题型，经典名题是集合标签。KaTeX 0.19.1 严格渲染当前文件每种语言题面 10 处、假设 6 处公式，两语的公式序列及行内或独立显示模式相同。",
+  "source_digest": "dc559a7a4b32fc6311987689b3ea2a10baa60f7e0635ce5b970e86a0411e7b6e",
+  "target_id": "proposition"
+}
